@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 잡담 (Jobdam)
 
-## Getting Started
+잡담은 학생이 선생님의 상담 가능 시간을 확인하고 온라인으로 상담을 신청하는 **교내 상담 예약 서비스**입니다.
 
-First, run the development server:
+## 개발 계기
+
+상담을 신청하려면 상담 선생님을 직접 찾아가 서로 가능한 시간을 조율하고 일정을 확정해야 했습니다. 선생님이 수업 중이거나 자리를 비우셨을 때는 약속을 잡기 위해 다시 찾아가야 했습니다.
+
+학생과 선생님이 같은 시간에 만나지 않아도 상담 일정을 정할 수 있도록 잡담을 만들었습니다. 학생은 원하는 교시를 골라 신청하고, 선생님은 자신의 시간표와 신청 내용을 확인한 뒤 일정을 확정할 수 있습니다.
+
+## 상담 신청부터 확정까지
+
+1. **상담 선택** — 학생이 취업·진로 상담과 Wee클래스 상담 중 하나를 선택하고 담당 선생님을 고릅니다.
+2. **상담 신청** — 상담할 내용을 적고 예약 가능한 날짜와 교시를 선택해 신청합니다.
+3. **일정 확정** — 선생님이 신청을 수락하면 학생에게 알림이 전송되고, 홈 화면의 **예정 상담**에 표시된 상태가 **상담 대기**에서 **상담 확정**으로 바뀝니다.
+
+선생님은 주간 시간표에서 수업과 상담 일정을 함께 확인하고, 상담이 어려운 교시는 예약할 수 없도록 설정할 수 있습니다.
+
+## 취업 공고와 신청 폼
+
+선생님은 취업 공고에 신청 폼을 연결하고 학생들의 응답을 모아 볼 수 있습니다. 학생은 회사명이나 직무로 공고를 검색하고, 공고에 연결된 폼에서 지원서를 제출할 수 있습니다.
+
+## 프론트엔드 실행
+
+이 저장소는 Next.js, React, TypeScript, Tailwind CSS로 구현한 잡담의 프론트엔드입니다. 코드 구조는 [아키텍처 문서](docs/ARCHITECTURE.md)에서 확인할 수 있습니다.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+개발 서버가 실행되면 [http://localhost:3000](http://localhost:3000)에서 접속할 수 있습니다. 로컬 백엔드와 연결하려면 프로젝트 루트의 `.env.local`에 `BACKEND_API_URL`을 로컬 서버 주소로 설정하세요.
